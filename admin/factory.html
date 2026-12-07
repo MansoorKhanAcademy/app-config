@@ -351,7 +351,47 @@ function failRun(msg, run) { var e = new Error(msg); if (run) e.url = run.html_u
 function showFail(box, e, extra) {
   box.innerHTML = ''; box.textContent = why(e) + (e.url ? '\n' : '');
   if (e.url) { var a = el('a', null, 'Open the failed run on GitHub'); a.href = e.url; a.target = '_blank'; a.rel = 'noopener'; box.appendChild(a); }
-  if (extra) { var r = el('div', 'row'); r.style.marginTop = '12px'; extra.forEach(function (x) { r.appendChild(x); }); box.appendChild(r); }
+  var ai = e.url ? aiBtn(e.url) : null;
+  var all = (extra || []).concat(ai ? [ai] : []);
+  if (all.length) { var r = el('div', 'row'); r.style.marginTop = '12px'; all.forEach(function (x) { r.appendChild(x); }); box.appendChild(r); }
+}
+/* ---------- AI helper: diagnose a failed run and apply a safe fix ---------- */
+function runIdOf(url) { var m = /\/runs\/(\d+)/.exec(url || ''); return m ? m[1] : null; }
+function aiBtn(url) { var id = runIdOf(url); return id ? btn('🤖 Ask AI to fix', 'alt', function () { aiFixDialog(id); }) : null; }
+async function aiFixDialog(id) {
+  var m = modal('🤖 AI helper'), b = m.body;
+  var st = el('div', 'note', 'Reading the failed log and thinking… about 1 minute.'); b.appendChild(st);
+  function fail(e) { st.className = 'err'; st.textContent = ''; showFail(st, e); }
+  try {
+    var run = await runWorkflow('ai-fix.yml', { run_id: id, apply: 'false' }, 60);
+    if (run.conclusion !== 'success') throw failRun('The AI helper could not run. Most likely the GEMINI_API_KEY secret is missing in the app-factory repo, or ai-fix.yml is not installed yet.', run);
+    var rp = JSON.parse(await api('/repos/' + cfg.repo + '/contents/ai-reports/' + id + '.json?ref=' + encodeURIComponent(cfg.branch), { raw: true }));
+    b.textContent = ''; var h = el('h2', null, 'What went wrong'); h.style.margin = '0 0 8px'; b.appendChild(h);
+    b.appendChild(el('div', 'note', rp.cause || 'No explanation.'));
+    b.appendChild(el('div', 'hint', 'Confidence: ' + (rp.confidence || '?') + ' · ' + (rp.model || '')));
+    if (rp.fixes && rp.fixes.length) {
+      b.appendChild(el('h2', null, 'Proposed fix'));
+      rp.fixes.forEach(function (f) {
+        b.appendChild(el('div', 'hint', f.path));
+        b.appendChild(el('pre', 'prompt', '- ' + f.find + '\n+ ' + f.replace));
+      });
+      var apply = btn('Apply this fix', 'big', async function () {
+        apply.disabled = true; apply.textContent = 'Applying…';
+        try {
+          var r2 = await runWorkflow('ai-fix.yml', { run_id: id, apply: 'true' }, 40);
+          if (r2.conclusion !== 'success') throw failRun('The fix could not be applied.', r2);
+          apply.textContent = 'Fix saved ✓';
+          b.appendChild(el('div', 'note', 'Done. Now start the action again from the page (a NEW run). Re-run jobs on GitHub reuses the old code and will fail again.'));
+        } catch (e) { apply.disabled = false; apply.textContent = 'Apply this fix'; fail(e); }
+      });
+      b.appendChild(apply);
+    } else { b.appendChild(el('div', 'note', 'The AI has no automatic fix for this one.')); }
+    if (rp.manual && rp.manual.length) {
+      b.appendChild(el('h2', null, 'Needs a manual step'));
+      rp.manual.forEach(function (t) { b.appendChild(el('pre', 'prompt', t)); });
+      b.appendChild(btn('Copy for Claude', 'alt', function () { copyText('In my app-factory repo, run ' + id + ' failed. AI diagnosis: ' + rp.cause + '\nManual steps:\n' + rp.manual.join('\n') + '\nPlease fix it.'); }));
+    }
+  } catch (e) { fail(e); }
 }
 function setupCheck() {
   return runWorkflow('setup-check.yml', {}, 40).then(function (run) {
@@ -1195,7 +1235,9 @@ async function loadRuns() {
       var w = el('div'), a = el('a', null, (r.name || 'Run') + ': ' + (r.display_title || '')); a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
       var when = new Date(r.created_at).toLocaleString();
       w.append(a, el('small', null, (r.status !== 'completed' ? 'running…' : r.conclusion) + ' · ' + when));
-      d.append(s, w); box.appendChild(d);
+      d.append(s, w);
+      if (r.status === 'completed' && r.conclusion === 'failure' && r.name !== 'AI fix') { var ab = aiBtn(r.html_url); if (ab) { ab.style.marginLeft = 'auto'; d.appendChild(ab); } }
+      box.appendChild(d);
     });
   } catch (e) { box.textContent = why(e); }
 }

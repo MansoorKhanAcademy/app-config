@@ -18,5 +18,10 @@
     "key": "auto-post-ai",
     "name": "Auto Post ai",
     "package": "com.mkhanacademy.autopostai"
+  },
+  {
+    "key": "used-bikes-in-pakistan",
+    "name": "BikeBazaar PK",
+    "package": "com.bikebazaar.pk"
   }
 ]

@@ -1,0 +1,325 @@
+{
+ "updated": "2026-12",
+ "bikes": [
+  {
+   "id": "honda-cd70",
+   "brand": "Honda",
+   "model": "CD 70",
+   "cc": 70,
+   "type": "Standard",
+   "base": 150000,
+   "floor": 45000,
+   "popular": true
+  },
+  {
+   "id": "honda-cd70-dream",
+   "brand": "Honda",
+   "model": "CD 70 Dream",
+   "cc": 70,
+   "type": "Standard",
+   "base": 165000,
+   "floor": 55000,
+   "popular": true
+  },
+  {
+   "id": "honda-pridor",
+   "brand": "Honda",
+   "model": "Pridor 100",
+   "cc": 100,
+   "type": "Standard",
+   "base": 200000,
+   "floor": 75000,
+   "popular": true
+  },
+  {
+   "id": "honda-cg125",
+   "brand": "Honda",
+   "model": "CG 125",
+   "cc": 125,
+   "type": "Standard",
+   "base": 230000,
+   "floor": 85000,
+   "popular": true
+  },
+  {
+   "id": "honda-cg125s",
+   "brand": "Honda",
+   "model": "CG 125 Self",
+   "cc": 125,
+   "type": "Standard",
+   "base": 280000,
+   "floor": 120000,
+   "popular": true
+  },
+  {
+   "id": "honda-cg125s-gold",
+   "brand": "Honda",
+   "model": "CG 125S Gold",
+   "cc": 125,
+   "type": "Standard",
+   "base": 295000,
+   "floor": 140000,
+   "popular": false
+  },
+  {
+   "id": "honda-cb125f",
+   "brand": "Honda",
+   "model": "CB 125F",
+   "cc": 125,
+   "type": "Standard",
+   "base": 390000,
+   "floor": 180000,
+   "popular": true
+  },
+  {
+   "id": "honda-cb150f",
+   "brand": "Honda",
+   "model": "CB 150F",
+   "cc": 150,
+   "type": "Sports",
+   "base": 495000,
+   "floor": 260000,
+   "popular": true
+  },
+  {
+   "id": "honda-cd110",
+   "brand": "Honda",
+   "model": "CD 110 Dream",
+   "cc": 110,
+   "type": "Standard",
+   "base": 240000,
+   "floor": 110000,
+   "popular": false
+  },
+  {
+   "id": "suzuki-gd110s",
+   "brand": "Suzuki",
+   "model": "GD 110S",
+   "cc": 110,
+   "type": "Standard",
+   "base": 360000,
+   "floor": 150000,
+   "popular": true
+  },
+  {
+   "id": "suzuki-gs150",
+   "brand": "Suzuki",
+   "model": "GS 150",
+   "cc": 150,
+   "type": "Standard",
+   "base": 390000,
+   "floor": 170000,
+   "popular": true
+  },
+  {
+   "id": "suzuki-gsx125",
+   "brand": "Suzuki",
+   "model": "GSX 125",
+   "cc": 125,
+   "type": "Standard",
+   "base": 500000,
+   "floor": 260000,
+   "popular": false
+  },
+  {
+   "id": "suzuki-gr150",
+   "brand": "Suzuki",
+   "model": "GR 150",
+   "cc": 150,
+   "type": "Sports",
+   "base": 550000,
+   "floor": 300000,
+   "popular": true
+  },
+  {
+   "id": "suzuki-gd110",
+   "brand": "Suzuki",
+   "model": "GD 110",
+   "cc": 110,
+   "type": "Standard",
+   "base": 330000,
+   "floor": 130000,
+   "popular": false
+  },
+  {
+   "id": "yamaha-ybr125",
+   "brand": "Yamaha",
+   "model": "YBR 125",
+   "cc": 125,
+   "type": "Standard",
+   "base": 455000,
+   "floor": 220000,
+   "popular": true
+  },
+  {
+   "id": "yamaha-ybr125g",
+   "brand": "Yamaha",
+   "model": "YBR 125G",
+   "cc": 125,
+   "type": "Trail",
+   "base": 485000,
+   "floor": 240000,
+   "popular": true
+  },
+  {
+   "id": "yamaha-ybz125",
+   "brand": "Yamaha",
+   "model": "YB 125Z",
+   "cc": 125,
+   "type": "Standard",
+   "base": 425000,
+   "floor": 200000,
+   "popular": true
+  },
+  {
+   "id": "yamaha-ybz125dx",
+   "brand": "Yamaha",
+   "model": "YB 125Z-DX",
+   "cc": 125,
+   "type": "Standard",
+   "base": 455000,
+   "floor": 220000,
+   "popular": false
+  },
+  {
+   "id": "united-us70",
+   "brand": "United",
+   "model": "US 70",
+   "cc": 70,
+   "type": "Standard",
+   "base": 110000,
+   "floor": 35000,
+   "popular": true
+  },
+  {
+   "id": "united-us100",
+   "brand": "United",
+   "model": "US 100",
+   "cc": 100,
+   "type": "Standard",
+   "base": 125000,
+   "floor": 45000,
+   "popular": true
+  },
+  {
+   "id": "united-us125",
+   "brand": "United",
+   "model": "US 125",
+   "cc": 125,
+   "type": "Standard",
+   "base": 165000,
+   "floor": 60000,
+   "popular": false
+  },
+  {
+   "id": "united-us150",
+   "brand": "United",
+   "model": "US 150",
+   "cc": 150,
+   "type": "Standard",
+   "base": 280000,
+   "floor": 120000,
+   "popular": false
+  },
+  {
+   "id": "roadprince-rp70",
+   "brand": "Road Prince",
+   "model": "RP 70",
+   "cc": 70,
+   "type": "Standard",
+   "base": 112000,
+   "floor": 35000,
+   "popular": true
+  },
+  {
+   "id": "roadprince-rp110",
+   "brand": "Road Prince",
+   "model": "RP 110",
+   "cc": 110,
+   "type": "Standard",
+   "base": 145000,
+   "floor": 55000,
+   "popular": false
+  },
+  {
+   "id": "roadprince-rp125",
+   "brand": "Road Prince",
+   "model": "RP 125",
+   "cc": 125,
+   "type": "Standard",
+   "base": 170000,
+   "floor": 65000,
+   "popular": false
+  },
+  {
+   "id": "roadprince-wego",
+   "brand": "Road Prince",
+   "model": "Wego 150",
+   "cc": 150,
+   "type": "Scooter",
+   "base": 380000,
+   "floor": 180000,
+   "popular": false
+  },
+  {
+   "id": "unique-ud70",
+   "brand": "Unique",
+   "model": "UD 70",
+   "cc": 70,
+   "type": "Standard",
+   "base": 112000,
+   "floor": 35000,
+   "popular": true
+  },
+  {
+   "id": "unique-ud100",
+   "brand": "Unique",
+   "model": "UD 100",
+   "cc": 100,
+   "type": "Standard",
+   "base": 130000,
+   "floor": 45000,
+   "popular": false
+  },
+  {
+   "id": "unique-ud125",
+   "brand": "Unique",
+   "model": "UD 125",
+   "cc": 125,
+   "type": "Standard",
+   "base": 160000,
+   "floor": 60000,
+   "popular": false
+  },
+  {
+   "id": "superpower-sp70",
+   "brand": "Super Power",
+   "model": "SP 70",
+   "cc": 70,
+   "type": "Standard",
+   "base": 110000,
+   "floor": 35000,
+   "popular": false
+  },
+  {
+   "id": "superpower-sp125",
+   "brand": "Super Power",
+   "model": "SP 125",
+   "cc": 125,
+   "type": "Standard",
+   "base": 160000,
+   "floor": 60000,
+   "popular": false
+  },
+  {
+   "id": "hispeed-infinity150",
+   "brand": "Hi-Speed",
+   "model": "Infinity 150",
+   "cc": 150,
+   "type": "Standard",
+   "base": 300000,
+   "floor": 130000,
+   "popular": false
+  }
+ ]
+}

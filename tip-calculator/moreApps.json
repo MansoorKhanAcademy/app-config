@@ -7,6 +7,14 @@
   "icon": "https://mansoorkhanacademy.github.io/apps/invoice-stock-khata/icon.png",
   "show": true
  },
+ "auto-used-bikes-in-pakistan": {
+  "name": "BikeBazaar PK",
+  "description": "Buy & Sell Used Bikes in Pakistan",
+  "url": "https://github.com/MansoorKhanAcademy/app-releases/releases/tag/used-bikes-in-pakistan-v1.0.0",
+  "buttonText": "Get app",
+  "icon": "https://mansoorkhanacademy.github.io/apps/used-bikes-in-pakistan/icon.png",
+  "show": true
+ },
  "auto-prompt-book": {
   "name": "Prompt Book",
   "description": "Daily updated AI video prompts. New prompts added every day.",

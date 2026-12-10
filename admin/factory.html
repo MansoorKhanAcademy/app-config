@@ -49,6 +49,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 .type{border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:var(--bg)}
 .type.on{border-color:var(--acc);background:var(--soft)}.type b{display:block}.type span{font-size:13px;color:var(--mute)}
 .iconrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.iconrow canvas{width:84px;height:84px;border-radius:20px;background:var(--line)}
+.aibox{margin:12px 0;padding:12px;border:1.5px dashed var(--acc);border-radius:14px;background:var(--soft)}.aibox .hd{font-weight:700;margin-bottom:6px}.aibox textarea{min-height:76px}.aibox .res{margin-top:10px;white-space:pre-wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font:700 15px inherit;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2))}
 .btn.alt{background:var(--soft);color:var(--acc)}.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50}
@@ -589,6 +590,40 @@ function loadCardIcon(a, box) {
       var u = URL.createObjectURL(b); box.textContent = ''; box.style.background = '#fff url(' + u + ') center/cover no-repeat';
     }).catch(function () {});
 }
+/* ---------- AI box on every app card ---------- */
+function aiChangeBox(a) {
+  var box = el('div', 'aibox');
+  box.appendChild(el('div', 'hd', '🤖 AI: change this app'));
+  var ta = el('textarea'); ta.placeholder = 'Write any change in Urdu or English, e.g. "Home screen par Guide button lagao" or "make the buttons bigger". The AI edits the app code on the "' + cfg.branch + '" branch.';
+  box.appendChild(ta);
+  var lab = el('label'); lab.style.cssText = 'display:flex;gap:8px;align-items:center;font-weight:400;margin:8px 0';
+  var chk = el('input'); chk.type = 'checkbox'; chk.checked = true; lab.append(chk, document.createTextNode('Start a test build after the change'));
+  box.appendChild(lab);
+  var out = el('div', 'res'); out.hidden = true;
+  var go = btn('Ask AI', 'big', async function () {
+    var req = ta.value.trim();
+    if (req.length < 8) { toast('Write what you want changed'); return; }
+    go.disabled = true; go.textContent = 'AI is working… 2 to 5 minutes'; out.hidden = false; out.className = 'res note'; out.textContent = 'The AI is reading the app and making the change. You can keep this page open.';
+    try {
+      var run = await runWorkflow('ai-change.yml', { app: a.key, request: req, build: chk.checked ? 'true' : 'false' }, 130);
+      if (run.conclusion !== 'success') throw failRun('The AI could not run. Most likely the GEMINI_API_KEY secret is missing, or ai-change.yml is not installed in the app-factory repo.', run);
+      var rp = JSON.parse(await api('/repos/' + cfg.repo + '/contents/ai-reports/' + run.id + '.json?ref=' + encodeURIComponent(cfg.branch), { raw: true }));
+      out.textContent = '';
+      if (rp.error) { out.className = 'res err'; out.textContent = 'No change was made.\n' + rp.error; }
+      else if (!rp.files || !rp.files.length) {
+        out.className = 'res note'; out.textContent = (rp.summary || 'The AI made no change.') + (rp.manual && rp.manual.length ? '\n\nNeeds you:\n- ' + rp.manual.join('\n- ') : '');
+      } else {
+        out.className = 'res note';
+        out.textContent = '✅ ' + (rp.summary || 'Done') + (rp.summaryUr ? '\n' + rp.summaryUr : '') + '\n\nFiles: ' + rp.files.join(', ') + '\nBranch: ' + rp.branch + (rp.built ? '\nA test build was started. See the Activity tab.' : '\nNo build started yet: tap Test build.') + (rp.manual && rp.manual.length ? '\n\nNeeds you:\n- ' + rp.manual.join('\n- ') : '');
+        ta.value = '';
+        if (rp.built) setTimeout(loadRuns, 3000);
+      }
+    } catch (e) { out.className = 'res err'; showFail(out, e); }
+    go.disabled = false; go.textContent = 'Ask AI';
+  });
+  box.append(go, out);
+  return box;
+}
 async function loadApps() {
   var box = $('appList'); $('appsNote').hidden = true;
   try {
@@ -620,6 +655,7 @@ async function loadApps() {
     var rb = el('div'); rb.id = 'run-' + a.key; c.appendChild(rb);
     c.appendChild(verBar(a));
     c.appendChild(adsBar(a));
+    c.appendChild(aiChangeBox(a));
     var row = el('div', 'row');
     var b1 = el('button', 'btn alt', 'Test build'), b2 = el('button', 'btn', 'Build & release'), b3 = el('button', 'btn ghost', 'Copy AI request');
     b1.onclick = function () { build(a, false); }; b2.onclick = function () { releaseDialog(a); }; b3.onclick = function () { copyText(aiPromptFor(a)); };

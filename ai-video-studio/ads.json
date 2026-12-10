@@ -9,5 +9,7 @@
  "bannerPosition": "bottom",
  "interstitialEvery": 5,
  "minSecondsBetween": 60,
- "interstitialPlacement": "Interstitial_Android"
+ "interstitialPlacement": "Interstitial_Android",
+ "admobBannerId": "ca-app-pub-2722566468722118/5864024476",
+ "admobInterstitialId": "ca-app-pub-2722566468722118/1350064399"
 }

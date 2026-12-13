@@ -664,7 +664,8 @@ async function loadApps() {
     b5.onclick = function () { versionDialog(a); }; b6.onclick = function () { featuresDialog(a); };
     var b7 = el('button', 'btn alt', 'Ads'); b7.onclick = function () { adsDialog(a); };
     var bm = el('button', 'btn alt', 'More tools'); bm.onclick = function () { moreDialog(a); };
-    row.append(b1, b2, b5, b7, bm, b4); c.appendChild(row); box.appendChild(c);
+    var b8 = el('button', 'btn alt', 'SHA'); b8.onclick = function () { shaDialog(a); };
+    row.append(b1, b2, b5, b7, b8, bm, b4); c.appendChild(row); box.appendChild(c);
   });
   loadRuns(); topBanners();
 }
@@ -885,6 +886,83 @@ function moreDialog(a) {
   b.appendChild(g);
 }
 
+/* ----- SHA fingerprints (manual add) ----- */
+function parseSha(raw) {
+  raw = String(raw || '').replace(/sha-?(1|256)\s*[:=]?/gi, ' ');
+  var out = [];
+  raw.split(/[\s,;]+/).forEach(function (tok) {
+    if (!tok) return;
+    if (/[^0-9A-Fa-f:-]/.test(tok)) throw new Error('Not a valid fingerprint: ' + tok);
+    var h = tok.replace(/[^0-9A-Fa-f]/g, '').toUpperCase();
+    var kind = h.length === 40 ? 'sha1' : (h.length === 64 ? 'sha256' : null);
+    if (!kind) throw new Error('Wrong length (' + h.length + ' hex characters). SHA-1 needs 40, SHA-256 needs 64.');
+    out.push({ kind: kind, val: h.match(/.{2}/g).join(':') });
+  });
+  if (!out.length) throw new Error('Paste a SHA-1 or SHA-256 fingerprint first.');
+  return out;
+}
+async function shaRead(a) {
+  var f = await getText('apps/' + a.key + '/app.json');
+  if (!f) throw new Error('apps/' + a.key + '/app.json was not found');
+  var j = JSON.parse(f.text), box = j.shaFingerprints || {};
+  return { file: f, json: j, sha1: (box.sha1 || []).slice(), sha256: (box.sha256 || []).slice() };
+}
+async function shaWrite(a, st, message) {
+  st.json.shaFingerprints = { sha1: st.sha1, sha256: st.sha256 };
+  await putText('apps/' + a.key + '/app.json', JSON.stringify(st.json, null, 2) + '\n', message, st.file.sha);
+}
+function shaDialog(a) {
+  var m = modal('SHA fingerprints: ' + a.name), b = m.body;
+  b.appendChild(el('div', 'hint', 'Saved in this app only. If nothing is saved here, the upload key SHA is added automatically at the next build. To add one yourself (for example the Play App Signing SHA from Play Console > App integrity), paste it below.'));
+  var listBox = el('div'); b.appendChild(listBox);
+  b.appendChild(el('label', null, 'Add SHA-1 / SHA-256 (several: separate with space or comma)'));
+  var inp = textInput('', 'AA:BB:CC:...'); b.appendChild(inp);
+  var msg = el('div', 'hint'); b.appendChild(msg);
+  async function render() {
+    listBox.textContent = 'Loading...';
+    try {
+      var st = await shaRead(a), n = 0;
+      listBox.textContent = '';
+      [['SHA-1', 'sha1'], ['SHA-256', 'sha256']].forEach(function (p) {
+        st[p[1]].forEach(function (v) {
+          n++;
+          var r = el('div', 'row'); r.style.justifyContent = 'space-between'; r.style.marginBottom = '6px';
+          var t = el('code', null, p[0] + ': ' + v); t.style.wordBreak = 'break-all'; t.style.fontSize = '12px';
+          r.append(t, btn('Remove', 'ghost', function () { removeOne(p[1], v); }));
+          listBox.appendChild(r);
+        });
+      });
+      if (!n) listBox.appendChild(el('div', 'hint', 'No fingerprint saved for this app yet.'));
+    } catch (e) { listBox.textContent = why(e); }
+  }
+  async function removeOne(kind, v) {
+    try {
+      var st = await shaRead(a);
+      st[kind] = st[kind].filter(function (x) { return x !== v; });
+      await shaWrite(a, st, 'Remove SHA fingerprint from ' + a.key);
+      toast('Removed');
+    } catch (e) { toast(why(e)); }
+    render();
+  }
+  async function add(thenBuild) {
+    msg.textContent = ''; msg.style.color = '';
+    var items;
+    try { items = parseSha(inp.value); } catch (e) { msg.textContent = e.message; msg.style.color = '#dc2626'; return; }
+    try {
+      var st = await shaRead(a), added = 0;
+      items.forEach(function (it) { if (st[it.kind].indexOf(it.val) < 0) { st[it.kind].push(it.val); added++; } });
+      if (added) await shaWrite(a, st, 'Add SHA fingerprint(s) to ' + a.key);
+      inp.value = '';
+      toast(added ? 'Saved ' + added + ' fingerprint(s)' : 'Already saved');
+      await render();
+      if (thenBuild) { m.close(); build(a, false, true); }
+    } catch (e) { msg.textContent = why(e); msg.style.color = '#dc2626'; }
+  }
+  var row2 = el('div', 'row');
+  row2.append(btn('Save', 'big', function () { add(false); }), btn('Save and test build', 'ghost', function () { add(true); }));
+  b.appendChild(row2);
+  render();
+}
 /* ----- release dialog with notes ----- */
 function releaseDialog(a) {
   var m = modal('Build and release: ' + a.name), b = m.body;

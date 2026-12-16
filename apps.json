@@ -28,5 +28,10 @@
     "key": "ai-video-studio",
     "name": "AI Video Studio",
     "package": "com.mkhanacademy.aivideostudio"
+  },
+  {
+    "key": "voicepilot",
+    "name": "VoicePilot",
+    "package": "com.mkhanacademy.voicepilot"
   }
 ]

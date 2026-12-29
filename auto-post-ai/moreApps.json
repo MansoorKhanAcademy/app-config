@@ -15,6 +15,14 @@
   "icon": "https://mansoorkhanacademy.github.io/apps/invoice-stock-khata/icon.png",
   "show": true
  },
+ "auto-mansoor-khan-academy": {
+  "name": "Mansoor Khan Academy",
+  "description": "Free courses, online tools, apps and more",
+  "url": "https://github.com/MansoorKhanAcademy/app-releases/releases/tag/mansoor-khan-academy-v1.0.0",
+  "buttonText": "Get app",
+  "icon": "https://mansoorkhanacademy.github.io/apps/mansoor-khan-academy/icon.png",
+  "show": true
+ },
  "auto-tip-calculator": {
   "name": "Tip Calculator",
   "description": "Calculate tips and split bills fast",

@@ -33,5 +33,10 @@
     "key": "voicepilot",
     "name": "VoicePilot",
     "package": "com.mkhanacademy.voicepilot"
+  },
+  {
+    "key": "mansoor-khan-academy",
+    "name": "Mansoor Khan Academy",
+    "package": "com.mkhanacademy.mansoorkhanacademy"
   }
 ]

@@ -1,15 +1,15 @@
 {
- "enabled": false,
- "network": "unity",
+ "enabled": true,
+ "network": "admob",
  "onStart": false,
  "onExit": false,
  "onCopy": true,
  "onOpen": true,
- "banner": false,
+ "banner": true,
  "bannerPosition": "bottom",
  "interstitialEvery": 5,
  "minSecondsBetween": 60,
  "interstitialPlacement": "Interstitial_Android",
- "admobBannerId": "",
+ "admobBannerId": "ca-app-pub-2722566468722118/2327465140",
  "admobInterstitialId": ""
 }

@@ -1,9 +1,9 @@
 {
  "enabled": true,
- "force": true,
+ "force": false,
  "minVersionCode": 1,
- "latestVersionCode": 524946,
- "latestVersionName": "1.0.0",
+ "latestVersionCode": 524947,
+ "latestVersionName": "1.1.0",
  "title": "Update available",
  "message": "A new version is available. Please update.",
  "buttonText": "Update now",

@@ -2,7 +2,7 @@
  "enabled": true,
  "force": false,
  "minVersionCode": 1,
- "latestVersionCode": 524947,
+ "latestVersionCode": 527224,
  "latestVersionName": "1.1.0",
  "title": "Update available",
  "message": "A new version is available. Please update.",
